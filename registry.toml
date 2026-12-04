@@ -1,0 +1,77 @@
+# alacer LSP registry — the searchable install catalog.
+#
+# Data only. alacer validates every field and installs through its own
+# installer; nothing here is executed. See SCHEMA.md for the field reference
+# and the list of things an entry cannot do.
+#
+# An entry with a wrong or missing checksum makes an install fail outright, so
+# `github_release` entries are added only with checksums measured from a real
+# download. The npm entries below need no checksum: npm verifies its own
+# tarballs against the registry's integrity hashes.
+
+schema_version = 1
+
+[[servers]]
+name = "html"
+display_name = "vscode-html-language-server"
+description = "HTML, from the extracted VS Code language servers."
+languages = ["html"]
+command = "vscode-html-language-server"
+args = ["--stdio"]
+extensions = ["html", "htm"]
+language_id = "html"
+kind = "npm"
+package = "vscode-langservers-extracted"
+version = "4.10.0"
+
+[[servers]]
+name = "eslint"
+display_name = "vscode-eslint-language-server"
+description = "JavaScript and TypeScript linting through ESLint."
+languages = ["javascript", "typescript"]
+command = "vscode-eslint-language-server"
+args = ["--stdio"]
+extensions = ["js", "jsx", "ts", "tsx"]
+language_id = "javascript"
+kind = "npm"
+package = "vscode-langservers-extracted"
+version = "4.10.0"
+
+[[servers]]
+name = "markdown"
+display_name = "vscode-markdown-language-server"
+description = "Markdown, from the extracted VS Code language servers."
+languages = ["markdown"]
+command = "vscode-markdown-language-server"
+args = ["--stdio"]
+extensions = ["md", "markdown"]
+language_id = "markdown"
+kind = "npm"
+package = "vscode-langservers-extracted"
+version = "4.10.0"
+
+[[servers]]
+name = "tailwindcss"
+display_name = "tailwindcss-language-server"
+description = "Tailwind CSS class completion and linting."
+languages = ["css", "tailwind"]
+command = "tailwindcss-language-server"
+args = ["--stdio"]
+extensions = ["css", "html", "js", "jsx", "ts", "tsx"]
+language_id = "css"
+kind = "npm"
+package = "@tailwindcss/language-server"
+version = "0.16.0"
+
+[[servers]]
+name = "emmet"
+display_name = "emmet-language-server"
+description = "Emmet abbreviation expansion."
+languages = ["html", "css"]
+command = "emmet-language-server"
+args = ["--stdio"]
+extensions = ["html", "htm", "css"]
+language_id = "html"
+kind = "npm"
+package = "emmet-language-server"
+version = "0.1.3"
